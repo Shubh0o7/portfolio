@@ -68,18 +68,32 @@
     .genre { color: var(--green); font-size: .78rem; font-weight: 600; }
     .work-card > p { max-width: 740px; margin: 0 0 18px; color: var(--muted); line-height: 1.7; }
     .concept-note { margin: -13px 0 24px; color: var(--muted); font-size: .87rem; line-height: 1.6; }
-    .choice-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .choice-outcomes .detail-block { padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #f4f6f1; }
-    .choice-outcomes .detail-block p { font-size: .84rem; }
     .sample-label { margin: 22px 0 10px; color: var(--muted); font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .dialogue { padding: 18px; border-radius: 6px; background: #f4f6f1; }
+    .dialogue.is-updating .line { animation: reply-in .24s ease both; }
+    @keyframes reply-in { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     .speaker { margin: 0 0 6px; color: var(--green); font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
     .line { margin: 0; font: 400 1.15rem/1.55 var(--serif); }
     .choice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 16px; }
-    .choice { min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--ink); font: 500 .82rem/1.4 var(--sans); text-align: left; cursor: pointer; }
-    .choice:hover, .choice[aria-pressed="true"] { border-color: var(--green); background: var(--green-pale); }
-    .choice:disabled { cursor: not-allowed; opacity: .55; }
-    .response { min-height: 44px; margin: 13px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .choice { min-height: 46px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font: 500 .84rem/1.4 var(--sans); text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+    .choice:not(:disabled):hover { transform: translateY(-2px); border-color: var(--green); }
+    .choice[aria-pressed="true"] { border-color: var(--green); background: var(--green-pale); box-shadow: inset 0 0 0 1px var(--green); }
+    .choice:disabled { cursor: not-allowed; opacity: .48; }
+    .condition-toggle { display: flex; align-items: center; gap: 9px; margin-top: 15px; color: var(--muted); font-size: .84rem; cursor: pointer; }
+    .condition-toggle input { width: 17px; height: 17px; accent-color: var(--green); }
+    .scene-feedback { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; margin-top: 10px; }
+    .response { flex: 1; min-height: 36px; margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .response[data-tone="good"] { color: var(--green); }
+    .response[data-tone="warning"] { color: #94613a; }
+    .response[data-tone="danger"] { color: #a84c43; }
+    .replay-button { flex: 0 0 auto; min-height: 36px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--green); font: 600 .78rem var(--sans); cursor: pointer; }
+    .replay-button:hover { border-color: var(--green); background: var(--green-pale); }
+    .bark-picker, .clue-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 12px; }
+    .bark-picker .choice { flex: 1 1 130px; }
+    .clue-picker .choice { flex: 1 1 180px; }
+    .evidence-meter { display: flex; align-items: center; gap: 12px; margin: 16px 0 10px; color: var(--muted); font-size: .78rem; }
+    .evidence-meter progress { width: 130px; height: 8px; accent-color: var(--green); }
+    [hidden] { display: none !important; }
     .quest-details { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; margin-top: 16px; }
     .detail-block { padding-top: 15px; border-top: 1px solid var(--line); }
     .detail-block h4 { margin: 0 0 8px; font-size: .84rem; }
@@ -113,8 +127,9 @@
       .skills { grid-template-columns: 1fr; }
       .skill + .skill { border-left: 0; border-top: 1px solid var(--line); }
       .choice-list { grid-template-columns: 1fr; }
-      .choice-outcomes { grid-template-columns: 1fr; }
       .quest-details, .about { grid-template-columns: 1fr; gap: 20px; }
+      .scene-feedback { align-items: flex-start; flex-direction: column; }
+      .replay-button { align-self: flex-end; }
     }
     @media (max-width: 420px) {
       .nav-links { gap: 11px; }
@@ -149,7 +164,7 @@
         <h1 id="intro-title">Stories that<br><span>respond to you.</span></h1>
         <p class="lede">I’m Shubham, a narrative designer and game scriptwriter interested in branching dialogue, thoughtful quests, and worlds that tell stories through their details.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#work">Explore writing samples</a>
+          <a class="button primary" href="#work">Play the narrative samples</a>
           <a class="button" href="mailto:shubhamshukla8926@gmail.com">Get in touch</a>
         </div>
         <div class="hero-meta" aria-label="Location and focus">
@@ -194,30 +209,34 @@
           <div class="section-kicker">A few pieces</div>
           <h2 id="work-title">Selected writing</h2>
         </div>
-        <p>Short samples across interactive dialogue, quest structure, and character voice.</p>
+        <p>Play the dialogue, test a quest choice, and switch character barks. Each scene can be replayed.</p>
       </div>
 
       <div class="work-list">
-        <article class="work-card">
+        <article class="work-card" data-scene="checkpoint">
           <div class="work-top">
             <h3>The Checkpoint</h3>
             <span class="genre">Branching dialogue · Sci-fi / mystery</span>
           </div>
           <p>A gatekeeper guards a quarantined transit sector. The player can try to persuade, bribe, or bluff their way through—with different consequences for each approach.</p>
           <div class="dialogue" aria-live="polite">
-            <p class="speaker" id="speaker">Gatekeeper Mara</p>
-            <p class="line" id="dialogue-line">“Sector 4 is sealed under Directive 9. Turn back before I log your ID.”</p>
+            <p class="speaker" data-speaker>Gatekeeper Mara</p>
+            <p class="line" data-line>“Sector 4 is sealed under Directive 9. Turn back before I log your ID.”</p>
           </div>
           <p class="sample-label">Choose an approach</p>
+          <label class="condition-toggle"><input type="checkbox" data-condition="intel"><span>I found the relay intel</span></label>
           <div class="choice-list" role="group" aria-label="Choose a dialogue response">
-            <button class="choice" type="button" data-choice="persuade" aria-pressed="false">Persuade · Requires intel</button>
-            <button class="choice" type="button" data-choice="bribe" aria-pressed="false">Offer 50 credits</button>
+            <button class="choice" type="button" data-choice="persuade" data-requires="intel" aria-pressed="false">Persuade · Requires intel</button>
+            <button class="choice" type="button" data-choice="bribe" data-once="true" aria-pressed="false">Offer 50 credits</button>
             <button class="choice" type="button" data-choice="bluff" aria-pressed="false">Bluff · Aggressive</button>
           </div>
-          <p class="response" id="response" aria-live="polite">Select a response to see how Mara reacts.</p>
+          <div class="scene-feedback">
+            <p class="response" data-response aria-live="polite">Find the relay intel to unlock persuasion, then choose a response.</p>
+            <button class="replay-button" type="button" data-replay hidden>Replay scene</button>
+          </div>
         </article>
 
-        <article class="work-card">
+        <article class="work-card" data-scene="static-line">
           <div class="work-top">
             <h3>Static on the Line</h3>
             <span class="genre">Side quest · 2D pixel-art adventure</span>
@@ -237,6 +256,19 @@
               <p>Stacked coffee mugs. A calendar left untouched for three months. Scratch marks on the inside of a locker door.</p>
             </div>
           </div>
+          <div class="dialogue" aria-live="polite">
+            <p class="speaker" data-speaker>Town mechanic</p>
+            <p class="line" data-line>“If we tell the council, they’ll secure the tower before dawn.”</p>
+          </div>
+          <p class="sample-label">Choose what to do with the signal</p>
+          <div class="choice-list" role="group" aria-label="Choose how to handle the radio signal">
+            <button class="choice" type="button" data-choice="council" aria-pressed="false">Alert the council</button>
+            <button class="choice" type="button" data-choice="alone" aria-pressed="false">Investigate alone</button>
+          </div>
+          <div class="scene-feedback">
+            <p class="response" data-response aria-live="polite">Choose how to handle the broadcast.</p>
+            <button class="replay-button" type="button" data-replay hidden>Replay quest choice</button>
+          </div>
         </article>
 
         <article class="work-card">
@@ -245,11 +277,17 @@
             <span class="genre">Character voice · Contemporary / urban fantasy</span>
           </div>
           <p>A reluctant ally: observant, sharp-tongued, and protective of her boundaries. Her lines stay brief; the humor arrives before the vulnerability.</p>
-          <div class="barks" aria-label="Sample character barks">
-            <div class="bark"><span>Idle</span>“If we’re standing around, at least tell me there’s a plan.”</div>
-            <div class="bark"><span>Low health</span>“Not my best day. Give me five seconds.”</div>
-            <div class="bark"><span>Finding loot</span>“Finally, something useful in this mess.”</div>
-            <div class="bark"><span>Stealth failed</span>“Subtle. Really subtle.”</div>
+          <div class="bark-player" data-bark-player>
+            <div class="bark-picker" role="group" aria-label="Choose an in-game moment for Eira">
+              <button class="choice" type="button" data-bark="idle" aria-pressed="true">Idle</button>
+              <button class="choice" type="button" data-bark="hurt" aria-pressed="false">Low health</button>
+              <button class="choice" type="button" data-bark="loot" aria-pressed="false">Finds loot</button>
+              <button class="choice" type="button" data-bark="stealth" aria-pressed="false">Stealth fails</button>
+            </div>
+            <div class="dialogue" aria-live="polite">
+              <p class="speaker" data-bark-speaker>Eira · Idle</p>
+              <p class="line" data-bark-line>“If we’re standing around, at least tell me there’s a plan.”</p>
+            </div>
           </div>
         </article>
       </div>
@@ -283,33 +321,29 @@
       <p class="concept-note">These are original sample concepts created for this portfolio, not claims of released or client work.</p>
 
       <div class="work-list">
-        <article class="work-card">
+        <article class="work-card" data-scene="last-stop">
           <div class="work-top">
             <h3>The Last Stop</h3>
             <span class="genre">Branching dialogue · Urban fantasy</span>
           </div>
           <p>After the final train, station attendant Nila guards a platform missing from every current map. The player needs her help before the midnight service disappears.</p>
-          <div class="dialogue">
-            <p class="speaker">Nila · Station attendant</p>
-            <p class="line">“Platform 0 isn’t on the map anymore. Best leave it that way.”</p>
+          <div class="dialogue" aria-live="polite">
+            <p class="speaker" data-speaker>Nila · Station attendant</p>
+            <p class="line" data-line>“Platform 0 isn’t on the map anymore. Best leave it that way.”</p>
           </div>
-          <div class="choice-outcomes">
-            <div class="detail-block">
-              <h4>Show the archived timetable</h4>
-              <p>Nila recognizes her brother’s handwriting and lets you through. <strong>Outcome:</strong> the hidden platform opens.</p>
-            </div>
-            <div class="detail-block">
-              <h4>Ask who she’s waiting for</h4>
-              <p>She offers a brass token instead of an explanation. <strong>Outcome:</strong> a later scene becomes available.</p>
-            </div>
-            <div class="detail-block">
-              <h4>Call station control</h4>
-              <p>Nila pulls the emergency shutter. <strong>Outcome:</strong> the platform closes for this visit.</p>
-            </div>
+          <p class="sample-label">Choose how to respond</p>
+          <div class="choice-list" role="group" aria-label="Choose a response to Nila">
+            <button class="choice" type="button" data-choice="timetable" aria-pressed="false">Show the archived timetable</button>
+            <button class="choice" type="button" data-choice="ask" aria-pressed="false">Ask who she’s waiting for</button>
+            <button class="choice" type="button" data-choice="control" aria-pressed="false">Call station control</button>
+          </div>
+          <div class="scene-feedback">
+            <p class="response" data-response aria-live="polite">Choose a response to see how Nila reacts.</p>
+            <button class="replay-button" type="button" data-replay hidden>Replay scene</button>
           </div>
         </article>
 
-        <article class="work-card">
+        <article class="work-card" data-scene="orchard-below">
           <div class="work-top">
             <h3>The Orchard Below</h3>
             <span class="genre">Side quest · Narrative adventure</span>
@@ -329,6 +363,20 @@
               <p>Release the safe seed stock to the village, or risk preserving the rare strain that may explain the blight. The reward changes who trusts the player—and what can grow later.</p>
             </div>
           </div>
+          <div class="dialogue" aria-live="polite">
+            <p class="speaker" data-speaker>Ilyen · Seed keeper</p>
+            <p class="line" data-line>“A safe seed keeps us fed. The stubborn one might tell us why the blight began.”</p>
+          </div>
+          <p class="sample-label">Make the call</p>
+          <div class="choice-list" role="group" aria-label="Choose what to do with the seeds">
+            <button class="choice" type="button" data-choice="safe" aria-pressed="false">Release the safe stock</button>
+            <button class="choice" type="button" data-choice="rare" aria-pressed="false">Preserve the rare strain</button>
+            <button class="choice" type="button" data-choice="share" aria-pressed="false">Share the risk with the village</button>
+          </div>
+          <div class="scene-feedback">
+            <p class="response" data-response aria-live="polite">Choose a plan with Ilyen.</p>
+            <button class="replay-button" type="button" data-replay hidden>Replay quest choice</button>
+          </div>
         </article>
 
         <article class="work-card">
@@ -337,18 +385,23 @@
             <span class="genre">Environmental storytelling · Exploration</span>
           </div>
           <p>A locked room in an abandoned rail-side inn contains no diary or recorded confession. Players piece together its past from the objects left behind.</p>
-          <div class="quest-details">
-            <div class="detail-block">
-              <h4>Clues in the room</h4>
-              <ul>
-                <li>A second blanket folded under the bed, too small for the room’s registered guest.</li>
-                <li>Meal tokens hidden behind a loose radiator panel.</li>
-                <li>Names carefully scraped from the inn’s arrival slate.</li>
-              </ul>
+          <div class="investigation" data-investigation>
+            <div class="clue-picker" role="group" aria-label="Investigate the room">
+              <button class="choice" type="button" data-clue="blanket" aria-pressed="false">Inspect the second blanket</button>
+              <button class="choice" type="button" data-clue="tokens" aria-pressed="false">Check behind the radiator</button>
+              <button class="choice" type="button" data-clue="slate" aria-pressed="false">Examine the arrival slate</button>
             </div>
-            <div class="detail-block">
-              <h4>What the player can infer</h4>
-              <p>The room may have been a quiet refuge for people passing through unnoticed. The evidence suggests a story without spelling out who stayed—or why they had to hide.</p>
+            <div class="evidence-meter">
+              <span data-evidence-status aria-live="polite">Clues examined: 0 of 3</span>
+              <progress max="3" value="0" data-evidence-progress aria-label="Clues examined"></progress>
+            </div>
+            <div class="dialogue" aria-live="polite">
+              <p class="speaker" data-evidence-speaker>Room 14</p>
+              <p class="line" data-evidence-line>Select an object to look closer and build your interpretation.</p>
+            </div>
+            <div class="scene-feedback">
+              <p class="response">Collect all three clues to uncover the room’s story.</p>
+              <button class="replay-button" type="button" data-clear-clues hidden>Clear clues</button>
             </div>
           </div>
         </article>
@@ -376,34 +429,182 @@
   </footer>
 
   <script>
-    const outcomes = {
-      persuade: {
-        speaker: "Mara · checks the relay",
-        line: "“The relay’s dead. If you’re lying, you’re walking into a trap anyway.”",
-        result: "Mara unlocks the gate. Trust +1."
+    const narrativeScenes = {
+      checkpoint: {
+        speaker: "Gatekeeper Mara",
+        line: "“Sector 4 is sealed under Directive 9. Turn back before I log your ID.”",
+        prompt: "Find the relay intel to unlock persuasion, then choose a response.",
+        choices: {
+          persuade: { speaker: "Mara · checks the relay", line: "“The relay’s dead. If you’re lying, you’re walking into a trap anyway.”", result: "Mara unlocks the gate. Trust +1.", tone: "good" },
+          bribe: { speaker: "Mara · unimpressed", line: "“Keep your credits. I’m not dying for pocket change.”", result: "The offer fails. Mara remembers it; this option is now spent.", tone: "warning" },
+          bluff: { speaker: "Mara · hand near the alarm", line: "“Try it. Security drones are already locking onto your signal.”", result: "The threat escalates. Combat or a stealth alert follows.", tone: "danger" }
+        }
       },
-      bribe: {
-        speaker: "Mara · unimpressed",
-        line: "“Keep your credits. I’m not dying for pocket change.”",
-        result: "The offer fails. The choice is no longer available on the next pass."
+      "static-line": {
+        speaker: "Town mechanic",
+        line: "“If we tell the council, they’ll secure the tower before dawn.”",
+        prompt: "Choose how to handle the broadcast.",
+        choices: {
+          council: { speaker: "Mechanic · relieved", line: "“Then let’s make sure everyone gets home before the lights go out.”", result: "The council rewards the warning and locks down the tower. The black-market lead closes.", tone: "good" },
+          alone: { speaker: "Mechanic · uneasy", line: "“Take the tuner. If that signal is bait, don’t follow it without a way back.”", result: "You investigate alone: higher risk, but the hidden vendor route stays open.", tone: "warning" }
+        }
       },
-      bluff: {
-        speaker: "Mara · hand near the alarm",
-        line: "“Try it. Security drones are already locking onto your signal.”",
-        result: "The threat escalates: combat or a stealth alert."
+      "last-stop": {
+        speaker: "Nila · Station attendant",
+        line: "“Platform 0 isn’t on the map anymore. Best leave it that way.”",
+        prompt: "Choose a response to see how Nila reacts.",
+        choices: {
+          timetable: { speaker: "Nila · caught off guard", line: "“You kept the old schedule? That’s my brother’s handwriting.”", result: "Nila recognizes the record and lets you onto the hidden platform.", tone: "good" },
+          ask: { speaker: "Nila · quieter now", line: "“Someone who missed the last train. I keep hoping the next one brings them back.”", result: "She gives you a brass token. A later scene becomes available.", tone: "good" },
+          control: { speaker: "Nila · reaching for the shutter", line: "“Then you’ve made your choice. Don’t stand under the doors.”", result: "Station control seals the platform. This route is closed for now.", tone: "danger" }
+        }
+      },
+      "orchard-below": {
+        speaker: "Ilyen · Seed keeper",
+        line: "“A safe seed keeps us fed. The stubborn one might tell us why the blight began.”",
+        prompt: "Choose a plan with Ilyen.",
+        choices: {
+          safe: { speaker: "Ilyen · practical", line: "“Good. A harvest we can count on is still a kind of hope.”", result: "The safe stock feeds the village. The rare strain—and its history—are lost.", tone: "good" },
+          rare: { speaker: "Ilyen · wary", line: "“Then we keep it contained, and we test every seed before it touches the soil.”", result: "The rare strain is preserved for study. Some villagers resent the risk and delay.", tone: "warning" },
+          share: { speaker: "Ilyen · thoughtful", line: "“No one gets to call this safe alone. We’ll decide together, plot by plot.”", result: "The village shares the risk. Progress is slower, but trust grows across both groups.", tone: "good" }
+        }
       }
     };
-    const buttons = document.querySelectorAll("[data-choice]");
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const outcome = outcomes[button.dataset.choice];
-        document.getElementById("speaker").textContent = outcome.speaker;
-        document.getElementById("dialogue-line").textContent = outcome.line;
-        document.getElementById("response").textContent = outcome.result;
-        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-        if (button.dataset.choice === "bribe") button.disabled = true;
+
+    function animateLine(dialogue) {
+      if (!dialogue) return;
+      dialogue.classList.remove("is-updating");
+      void dialogue.offsetWidth;
+      dialogue.classList.add("is-updating");
+    }
+
+    document.querySelectorAll("[data-scene]").forEach((scene) => {
+      const config = narrativeScenes[scene.dataset.scene];
+      if (!config) return;
+      const dialogue = scene.querySelector(".dialogue");
+      const speaker = scene.querySelector("[data-speaker]");
+      const line = scene.querySelector("[data-line]");
+      const response = scene.querySelector("[data-response]");
+      const replay = scene.querySelector("[data-replay]");
+      const choices = [...scene.querySelectorAll("[data-choice]")];
+      const usedOnce = new Set();
+      let hasResult = false;
+
+      function updateAvailability() {
+        choices.forEach((button) => {
+          const conditionName = button.dataset.requires;
+          const condition = conditionName ? scene.querySelector(`[data-condition="${conditionName}"]`) : null;
+          button.disabled = usedOnce.has(button.dataset.choice) || (!!conditionName && !condition?.checked);
+        });
+      }
+
+      function resetScene() {
+        speaker.textContent = config.speaker;
+        line.textContent = config.line;
+        response.textContent = config.prompt;
+        response.removeAttribute("data-tone");
+        choices.forEach((button) => button.setAttribute("aria-pressed", "false"));
+        scene.querySelectorAll("[data-condition]").forEach((input) => { input.checked = false; });
+        usedOnce.clear();
+        hasResult = false;
+        replay.hidden = true;
+        updateAvailability();
+        animateLine(dialogue);
+      }
+
+      choices.forEach((button) => {
+        button.addEventListener("click", () => {
+          const choice = config.choices[button.dataset.choice];
+          if (!choice) return;
+          speaker.textContent = choice.speaker;
+          line.textContent = choice.line;
+          response.textContent = choice.result;
+          if (choice.tone) response.dataset.tone = choice.tone;
+          else response.removeAttribute("data-tone");
+          choices.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          if (button.dataset.once === "true") usedOnce.add(button.dataset.choice);
+          hasResult = true;
+          replay.hidden = false;
+          updateAvailability();
+          animateLine(dialogue);
+        });
+      });
+
+      scene.querySelectorAll("[data-condition]").forEach((input) => {
+        input.addEventListener("change", () => {
+          updateAvailability();
+          if (!hasResult) response.textContent = input.checked ? "Intel secured. Persuasion is now available." : config.prompt;
+        });
+      });
+      replay.addEventListener("click", resetScene);
+      updateAvailability();
+    });
+
+    const eiraBarks = {
+      idle: { label: "Eira · Idle", line: "“If we’re standing around, at least tell me there’s a plan.”" },
+      hurt: { label: "Eira · Low health", line: "“Not my best day. Give me five seconds.”" },
+      loot: { label: "Eira · Finds something", line: "“Finally, something useful in this mess.”" },
+      stealth: { label: "Eira · Stealth failed", line: "“Subtle. Really subtle.”" }
+    };
+    document.querySelectorAll("[data-bark-player]").forEach((player) => {
+      const speaker = player.querySelector("[data-bark-speaker]");
+      const line = player.querySelector("[data-bark-line]");
+      const dialogue = player.querySelector(".dialogue");
+      const buttons = [...player.querySelectorAll("[data-bark]")];
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const bark = eiraBarks[button.dataset.bark];
+          speaker.textContent = bark.label;
+          line.textContent = bark.line;
+          buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          animateLine(dialogue);
+        });
       });
     });
+
+    const roomClues = {
+      blanket: "The blanket is child-sized, but only one adult is listed in the register. Someone else slept here.",
+      tokens: "The meal tokens are from different dates and different towns. Someone was quietly feeding travelers who never checked in.",
+      slate: "The scraped names line up with nights when the inn reported no guests. Their stays were erased on purpose."
+    };
+    document.querySelectorAll("[data-investigation]").forEach((board) => {
+      const buttons = [...board.querySelectorAll("[data-clue]")];
+      const status = board.querySelector("[data-evidence-status]");
+      const progress = board.querySelector("[data-evidence-progress]");
+      const speaker = board.querySelector("[data-evidence-speaker]");
+      const line = board.querySelector("[data-evidence-line]");
+      const dialogue = board.querySelector(".dialogue");
+      const clear = board.querySelector("[data-clear-clues]");
+      const found = new Set();
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const clue = button.dataset.clue;
+          found.add(clue);
+          button.setAttribute("aria-pressed", "true");
+          status.textContent = `Clues examined: ${found.size} of ${buttons.length}`;
+          progress.value = found.size;
+          speaker.textContent = `Room 14 · Evidence ${found.size}/${buttons.length}`;
+          line.textContent = found.size === buttons.length
+            ? "Together, the blanket, meals, and erased names suggest this room was a refuge for travelers hidden from the register."
+            : roomClues[clue];
+          clear.hidden = false;
+          animateLine(dialogue);
+        });
+      });
+
+      clear.addEventListener("click", () => {
+        found.clear();
+        buttons.forEach((button) => button.setAttribute("aria-pressed", "false"));
+        status.textContent = `Clues examined: 0 of ${buttons.length}`;
+        progress.value = 0;
+        speaker.textContent = "Room 14";
+        line.textContent = "Select an object to look closer and build your interpretation.";
+        clear.hidden = true;
+        animateLine(dialogue);
+      });
+    });
+
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
