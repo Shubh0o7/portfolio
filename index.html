@@ -1,688 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubham Shukla — Graphic Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#F2EEE2;
-    --paper-dim:#e8e2d1;
-    --ink:#15130f;
-    --crimson:#D6202B;
-    --punch:#FF3D68;
-    --tape:#c9c1a8;
-    --line: rgba(21,19,15,0.14);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Space Mono', monospace;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--crimson); color:var(--paper);}
-  a{color:inherit;}
-  img{max-width:100%; display:block;}
-  button{font-family:inherit;}
-
-  .noise{
-    position:fixed; inset:0; pointer-events:none; z-index:999;
-    opacity:0.05; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
-
-  /* ---------- NAV ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:var(--paper); border-bottom:2px solid var(--ink);
-  }
-  .navrow{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 28px;
-  }
-  .brand{
-    font-family:'Anton', sans-serif; letter-spacing:0.5px;
-    font-size:22px; text-decoration:none; text-transform:uppercase;
-  }
-  .brand span{color:var(--crimson);}
-  nav ul{
-    list-style:none; display:flex; gap:28px; margin:0; padding:0;
-    font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
-  }
-  nav a{text-decoration:none; position:relative; padding-bottom:3px;}
-  nav a::after{
-    content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
-    background:var(--crimson); transition:width .25s ease;
-  }
-  nav a:hover::after{width:100%;}
-
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative; overflow:hidden;
-    border-bottom:2px solid var(--ink);
-    padding:90px 0 60px;
-    background:
-      repeating-linear-gradient(180deg, transparent 0 39px, var(--line) 39px 40px);
-  }
-  .hero-inner{position:relative; z-index:2;}
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:10px;
-    font-size:12px; letter-spacing:3px; text-transform:uppercase;
-    border:1.5px solid var(--ink); padding:6px 12px; border-radius:100px;
-    margin-bottom:26px; background:var(--paper);
-  }
-  .eyebrow::before{content:"● "; color:var(--crimson); font-size:10px;}
-
-  .hero h1{
-    font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
-    line-height:0.86; margin:0; font-size:clamp(52px, 10.5vw, 148px); letter-spacing:-1px;
-  }
-  .hero h1 .line2{color:var(--paper); -webkit-text-stroke:2px var(--ink);}
-  .hero h1 .accent{color:var(--crimson); -webkit-text-stroke:0;}
-
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:40px;
-    margin-top:44px; padding-top:26px; border-top:1.5px dashed var(--ink);
-  }
-  .hero-meta div{max-width:280px;}
-  .hero-meta .k{font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--crimson); margin-bottom:8px; font-weight:700;}
-  .hero-meta p{margin:0; font-size:13.5px; line-height:1.7;}
-
-  .stamp{
-    position:absolute; top:70px; right:28px; width:132px; height:132px; z-index:3;
-    animation: spin 22s linear infinite;
-  }
-  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
-  .stamp svg{width:100%; height:100%;}
-
-  /* ---------- SECTION LABELS ---------- */
-  .section-head{
-    display:flex; align-items:baseline; justify-content:space-between;
-    gap:20px; padding:64px 0 26px; flex-wrap:wrap;
-  }
-  .section-head h2{
-    font-family:'Anton', sans-serif; text-transform:uppercase;
-    font-size:clamp(34px, 5vw, 56px); margin:0; line-height:0.9;
-  }
-  .section-head .tag{
-    font-size:12px; letter-spacing:2px; text-transform:uppercase;
-    border:1.5px solid var(--ink); padding:5px 10px;
-  }
-  .section-note{font-size:13px; max-width:360px; line-height:1.7; margin:0;}
-
-  /* ---------- FILTERS ---------- */
-  .filters{
-    display:flex; flex-wrap:wrap; gap:10px; padding-bottom:34px;
-  }
-  .filter-btn{
-    border:1.5px solid var(--ink); background:transparent; color:var(--ink);
-    padding:8px 16px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
-    font-weight:700; cursor:pointer; border-radius:100px; font-family:'Space Mono',monospace;
-    transition:.2s ease;
-  }
-  .filter-btn:hover{background:var(--ink); color:var(--paper);}
-  .filter-btn.active{background:var(--crimson); border-color:var(--crimson); color:var(--paper);}
-
-  /* ---------- WORK GRID ---------- */
-  .work-grid{
-    display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;
-    padding-bottom:40px;
-  }
-  .card{
-    position:relative; background:var(--ink); border:2px solid var(--ink);
-    overflow:hidden; cursor:pointer;
-    transform:rotate(var(--r,0deg));
-    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, opacity .25s ease;
-  }
-  .card:hover{ transform:rotate(0deg) translateY(-6px); box-shadow:10px 10px 0 var(--ink); z-index:5; }
-  .card.hidden{ display:none; }
-  .card .pin{
-    position:absolute; top:10px; left:50%; transform:translateX(-50%);
-    width:14px; height:14px; border-radius:50%;
-    background:var(--crimson); box-shadow:0 2px 0 rgba(0,0,0,.4); z-index:4;
-  }
-  .card .stackbadge{
-    position:absolute; top:10px; right:10px; z-index:4;
-    background:var(--paper); color:var(--ink); border:1.5px solid var(--ink);
-    font-size:10px; font-weight:700; letter-spacing:1px; padding:4px 9px; border-radius:100px;
-  }
-  .frame{
-    aspect-ratio:4/5; overflow:hidden; background:#0d0c0a;
-    display:flex; align-items:center; justify-content:center; position:relative;
-  }
-  .frame img{
-    width:100%; height:100%; object-fit:cover;
-    filter:grayscale(60%) contrast(1.05);
-    transition:filter .4s ease, transform .5s ease;
-  }
-  .card:hover .frame img{filter:grayscale(0%) contrast(1.02); transform:scale(1.04);}
-
-  .frame.contain{
-    background:
-      linear-gradient(135deg, #23211c 25%, transparent 25%) -11px 0/22px 22px,
-      linear-gradient(225deg, #23211c 25%, transparent 25%) -11px 0/22px 22px,
-      linear-gradient(315deg, #23211c 25%, transparent 25%) 0 0/22px 22px,
-      linear-gradient(45deg, #23211c 25%, transparent 25%) 0 0/22px 22px,
-      #1a1815;
-    padding:26px;
-  }
-  .frame.contain img{
-    width:100%; height:100%; object-fit:contain;
-    filter:none; box-shadow:0 14px 30px rgba(0,0,0,.45);
-    transition:transform .5s ease;
-  }
-  .card:hover .frame.contain img{filter:none; transform:scale(1.035);}
-
-  .cap{
-    background:var(--paper); padding:14px 16px 16px;
-    display:flex; justify-content:space-between; align-items:flex-end; gap:8px;
-  }
-  .cap .t{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; line-height:1.3;}
-  .cap .n{font-size:11px; color:var(--crimson); font-weight:700; white-space:nowrap;}
-  .cap .tags{font-size:10px; letter-spacing:1px; text-transform:uppercase; opacity:0.6; margin-top:4px;}
-
-  /* Featured (Sociocool) card spans wider */
-  .card.feature{ grid-column:span 2; }
-  .card.feature .frame{ aspect-ratio:16/9; }
-  @media (max-width:900px){ .card.feature{ grid-column:span 2; } .card.feature .frame{aspect-ratio:4/5;} }
-  @media (max-width:560px){ .card.feature{ grid-column:span 1; } }
-
-  /* peek stack effect on feature cover */
-  .peekstack{position:absolute; inset:0;}
-  .peekstack img{position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;}
-  .peekstack img:nth-child(1){transform:rotate(0deg); z-index:3;}
-  .peekstack img:nth-child(2){display:none;}
-  .peekstack img:nth-child(3){display:none;}
-
-  /* ---------- ABOUT ---------- */
-  .about{
-    border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
-    background:var(--ink); color:var(--paper); padding:70px 0;
-  }
-  .about-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:60px; align-items:center;}
-  .id-card{
-    background:var(--paper); color:var(--ink); border:2px solid var(--paper); padding:26px;
-    transform:rotate(-2deg); position:relative;
-  }
-  .id-card::before{
-    content:"SPECIMEN"; position:absolute; top:12px; right:16px;
-    font-size:10px; letter-spacing:2px; color:var(--crimson); font-weight:700;
-  }
-  .id-row{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed var(--line); font-size:12.5px; gap:10px;}
-  .id-row:last-child{border-bottom:none;}
-  .id-row .k{text-transform:uppercase; letter-spacing:1.5px; opacity:0.55; font-size:10.5px; white-space:nowrap;}
-  .id-row .v{font-weight:700; text-align:right; word-break:break-word;}
-  .id-card h3{font-family:'Anton', sans-serif; text-transform:uppercase; font-size:30px; margin:0 0 4px;}
-  .id-card .role{font-size:12px; color:var(--crimson); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:18px;}
-
-  .about-copy .eyebrow{border-color:var(--paper); background:transparent;}
-  .about-copy .eyebrow::before{color:var(--punch);}
-  .about-copy h2{
-    font-family:'Anton', sans-serif; text-transform:uppercase; line-height:0.92;
-    font-size:clamp(30px,4vw,44px); margin:18px 0 22px;
-  }
-  .about-copy p{font-size:14.5px; line-height:1.85; margin:0 0 16px; max-width:520px;}
-  .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
-  .chip{
-    border:1.5px solid var(--paper); padding:6px 12px; font-size:11px;
-    text-transform:uppercase; letter-spacing:1px; border-radius:100px;
-  }
-
-  /* ---------- PROCESS STRIP ---------- */
-  .strip{ display:flex; border-bottom:2px solid var(--ink); overflow:hidden; }
-  .strip div{
-    flex:1; padding:20px 10px; text-align:center; font-size:11px;
-    letter-spacing:2px; text-transform:uppercase; border-right:1.5px dashed var(--ink); font-weight:700;
-  }
-  .strip div:last-child{border-right:none;}
-  .strip div:nth-child(odd){background:var(--ink); color:var(--paper);}
-
-  /* ---------- CONTACT ---------- */
-  .contact{padding:80px 0 50px; text-align:center;}
-  .contact .eyebrow{margin-bottom:22px;}
-  .contact h2{
-    font-family:'Anton', sans-serif; text-transform:uppercase;
-    font-size:clamp(40px, 9vw, 104px); line-height:0.88; margin:0 0 30px;
-  }
-  .contact-links{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:10px; }
-  .btn{
-    display:inline-block; padding:15px 28px; border:2px solid var(--ink);
-    font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700;
-    text-decoration:none; background:transparent; transition:.2s ease; cursor:pointer;
-  }
-  .btn.primary{background:var(--crimson); border-color:var(--crimson); color:var(--paper);}
-  .btn:hover{transform:translate(-3px,-3px); box-shadow:5px 5px 0 var(--ink);}
-
-  footer{
-    border-top:2px solid var(--ink); padding:22px 0; font-size:11px;
-    display:flex; justify-content:space-between; letter-spacing:1px;
-    text-transform:uppercase; opacity:0.7; flex-wrap:wrap; gap:10px;
-  }
-
-  /* ---------- LIGHTBOX ---------- */
-  .lightbox{
-    position:fixed; inset:0; background:rgba(10,9,7,0.94); z-index:200;
-    display:none; align-items:center; justify-content:center; padding:24px;
-    backdrop-filter:blur(2px);
-  }
-  .lightbox.open{display:flex;}
-  .lb-inner{
-    max-width:920px; width:100%; max-height:92vh;
-    background:var(--paper); border:2px solid var(--ink);
-    display:flex; flex-direction:column; position:relative;
-    animation:pop .25s cubic-bezier(.2,.8,.2,1);
-  }
-  @keyframes pop{ from{transform:scale(0.94); opacity:0;} to{transform:scale(1); opacity:1;} }
-  .lb-stage{
-    position:relative; background:#0d0c0a; flex:1; min-height:0;
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
-    aspect-ratio:4/5; max-height:66vh;
-  }
-  .lb-stage img{ width:100%; height:100%; object-fit:contain; }
-  .lb-nav{
-    position:absolute; top:50%; transform:translateY(-50%);
-    width:44px; height:44px; border-radius:50%; background:var(--paper);
-    border:2px solid var(--ink); font-size:18px; font-weight:700; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; z-index:5;
-  }
-  .lb-nav:hover{background:var(--crimson); color:var(--paper); border-color:var(--crimson);}
-  .lb-prev{left:14px;} .lb-next{right:14px;}
-  .lb-close{
-    position:absolute; top:12px; right:12px; z-index:6;
-    width:36px; height:36px; border-radius:50%; background:var(--ink); color:var(--paper);
-    border:2px solid var(--paper); font-size:16px; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .lb-close:hover{background:var(--crimson);}
-  .lb-info{ padding:16px 20px; border-top:2px solid var(--ink); }
-  .lb-info .row1{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
-  .lb-info h4{ font-family:'Anton', sans-serif; text-transform:uppercase; margin:0 0 4px; font-size:19px; letter-spacing:0.3px;}
-  .lb-info .meta{font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; opacity:0.6; margin-bottom:8px;}
-  .lb-info .counter{font-size:11px; color:var(--crimson); font-weight:700; white-space:nowrap;}
-  .lb-info p{font-size:13px; line-height:1.6; margin:0;}
-  .lb-dots{ display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
-  .lb-dot{
-    width:8px; height:8px; border-radius:50%; background:var(--tape); cursor:pointer; border:none; padding:0;
-    transition:.2s ease;
-  }
-  .lb-dot.active{background:var(--crimson); width:22px; border-radius:5px;}
-
-  @media (max-width:640px){
-    .lb-nav{width:36px; height:36px; font-size:15px;}
-    .lb-stage{max-height:52vh;}
-  }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width:900px){
-    .work-grid{grid-template-columns:repeat(2,1fr);}
-    .about-grid{grid-template-columns:1fr;}
-    .id-card{transform:rotate(0deg); max-width:360px;}
-    .stamp{width:92px; height:92px; top:20px; right:16px;}
-  }
-  @media (max-width:560px){
-    .work-grid{grid-template-columns:1fr;}
-    nav ul{display:none;}
-    .hero{padding:60px 0 40px;}
-    .strip{flex-wrap:wrap;}
-    .strip div{flex:1 1 50%; border-bottom:1.5px dashed var(--ink);}
-  }
-  @media (prefers-reduced-motion: reduce){ .stamp{animation:none;} *{transition:none !important;} }
-  :focus-visible{outline:3px solid var(--crimson); outline-offset:2px;}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Shubham Shukla is a narrative designer and game scriptwriter focused on branching dialogue, quest design, and character-led storytelling.">
+  <meta property="og:title" content="Shubham Shukla — Narrative Designer">
+  <meta property="og:description" content="Branching dialogue, quest design, and stories shaped by player choice.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shubh0o7.github.io/portfolio/">
+  <title>Shubham Shukla — Narrative Designer &amp; Game Scriptwriter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f2;
+      --ink: #202522;
+      --muted: #68716b;
+      --line: #dfe4dc;
+      --green: #315c48;
+      --green-pale: #e9efe8;
+      --accent: #bd6748;
+      --white: #fff;
+      --serif: "DM Serif Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(100% - 48px, 1000px); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgb(247 247 242 / 94%); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font-weight: 700; text-decoration: none; letter-spacing: -.03em; }
+    .nav-links { display: flex; gap: 28px; align-items: center; color: var(--muted); font-size: .88rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .hero { padding: clamp(72px, 12vw, 128px) 0 74px; }
+    .eyebrow, .section-kicker { color: var(--green); text-transform: uppercase; letter-spacing: .14em; font-size: .73rem; font-weight: 700; }
+    .hero h1 { max-width: 820px; margin: 22px 0 20px; font: 400 clamp(3rem, 8vw, 6.4rem)/.98 var(--serif); letter-spacing: -.045em; }
+    .hero h1 span { color: var(--green); }
+    .lede { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1.03rem, 2vw, 1.2rem); line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 17px; border: 1px solid var(--green); border-radius: 5px; color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 600; transition: background .18s ease, color .18s ease; }
+    .button.primary { color: var(--white); background: var(--green); }
+    .button:hover { background: var(--green); color: var(--white); }
+    .button.primary:hover { background: #264936; }
+    .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 42px; color: var(--muted); font-size: .88rem; }
+    .hero-meta span + span::before { content: "·"; margin-right: 24px; color: #aab1aa; }
+    .rule { height: 1px; background: var(--line); border: 0; }
+    section { padding: 68px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 8px 0 0; font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); letter-spacing: -.025em; }
+    .section-heading p { max-width: 380px; margin: 0; color: var(--muted); line-height: 1.65; font-size: .94rem; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--white); }
+    .skill { padding: 23px 24px 25px; }
+    .skill + .skill { border-left: 1px solid var(--line); }
+    .skill h3 { margin: 0 0 11px; font-size: .95rem; }
+    .skill p { margin: 0; color: var(--muted); line-height: 1.75; font-size: .9rem; }
+    .work-list { display: grid; gap: 18px; }
+    .work-card { padding: 27px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+    .work-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 12px; }
+    .work-top h3 { margin: 0; font: 400 1.65rem/1.2 var(--serif); }
+    .genre { color: var(--green); font-size: .78rem; font-weight: 600; }
+    .work-card > p { max-width: 740px; margin: 0 0 18px; color: var(--muted); line-height: 1.7; }
+    .sample-label { margin: 22px 0 10px; color: var(--muted); font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .dialogue { padding: 18px; border-radius: 6px; background: #f4f6f1; }
+    .speaker { margin: 0 0 6px; color: var(--green); font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .line { margin: 0; font: 400 1.15rem/1.55 var(--serif); }
+    .choice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 16px; }
+    .choice { min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--ink); font: 500 .82rem/1.4 var(--sans); text-align: left; cursor: pointer; }
+    .choice:hover, .choice[aria-pressed="true"] { border-color: var(--green); background: var(--green-pale); }
+    .choice:disabled { cursor: not-allowed; opacity: .55; }
+    .response { min-height: 44px; margin: 13px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .quest-details { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; margin-top: 16px; }
+    .detail-block { padding-top: 15px; border-top: 1px solid var(--line); }
+    .detail-block h4 { margin: 0 0 8px; font-size: .84rem; }
+    .detail-block p, .detail-block ul { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+    .detail-block ul { padding-left: 18px; }
+    .barks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 17px; }
+    .bark { padding: 13px 15px; border-left: 2px solid var(--green); background: #f4f6f1; font: 400 1.03rem/1.55 var(--serif); }
+    .bark span { display: block; margin-bottom: 5px; color: var(--muted); font: 700 .68rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .about h2 { margin: 8px 0 15px; font: 400 clamp(2rem, 4vw, 2.8rem)/1.1 var(--serif); }
+    .about p { margin: 0; color: var(--muted); line-height: 1.8; }
+    .about-notes { display: grid; gap: 13px; }
+    .note { padding: 16px 18px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); }
+    .note strong { display: block; margin-bottom: 4px; font-size: .89rem; }
+    .note span { color: var(--muted); font-size: .87rem; line-height: 1.55; }
+    .contact { padding: 56px 0 74px; text-align: center; }
+    .contact h2 { margin: 10px 0 12px; font: 400 clamp(2.2rem, 5vw, 3.4rem)/1.1 var(--serif); }
+    .contact p { margin: 0 auto 23px; color: var(--muted); line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 34px, 1000px); }
+      .nav { min-height: 60px; }
+      .nav-links { gap: 16px; font-size: .82rem; }
+      .hero { padding-top: 78px; }
+      .hero-meta { gap: 10px 16px; }
+      .hero-meta span + span::before { margin-right: 16px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .skills { grid-template-columns: 1fr; }
+      .skill + .skill { border-left: 0; border-top: 1px solid var(--line); }
+      .choice-list { grid-template-columns: 1fr; }
+      .quest-details, .about { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 420px) {
+      .nav-links { gap: 11px; }
+      .nav-links a { font-size: .76rem; }
+      .wordmark { font-size: .9rem; }
+      .work-card { padding: 20px; }
+      .barks { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="noise"></div>
-
-<header>
-  <div class="navrow wrap" style="padding-left:0; padding-right:0;">
-    <a class="brand" href="#top">SHUBHAM<span>.</span>SHUKLA</a>
-    <nav>
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<section class="hero" id="top">
-  <div class="wrap hero-inner">
-    <span class="eyebrow">Beginner · Experimenting on purpose</span>
-    <h1>GRAPHIC<br><span class="line2">DESIGN<span class="accent">.</span></span></h1>
-    <div class="hero-meta">
-      <div>
-        <div class="k">Who</div>
-        <p>Shubham Shukla, 20 — self-taught, still figuring out my style and enjoying every second of it.</p>
-      </div>
-      <div>
-        <div class="k">Approach</div>
-        <p>I treat every project like a lab. Posters, collage, branding, full campaigns — if I haven't tried it yet, that's exactly why I want to.</p>
-      </div>
-      <div>
-        <div class="k">Status</div>
-        <p>Open to small projects, collabs, and anything weird enough to teach me something new.</p>
-      </div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="wordmark" href="#top">Shubham Shukla</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Writing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </div>
-  <div class="stamp" aria-hidden="true">
-    <svg viewBox="0 0 200 200">
-      <defs><path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-      <circle cx="100" cy="100" r="96" fill="none" stroke="#15130f" stroke-width="2"/>
-      <circle cx="100" cy="100" r="60" fill="none" stroke="#15130f" stroke-width="1.5" stroke-dasharray="3 5"/>
-      <text font-family="Space Mono, monospace" font-size="13" font-weight="700" letter-spacing="3" fill="#15130f">
-        <textPath href="#circlePath" startOffset="0%">STILL EXPERIMENTING • EST. 2026 • </textPath>
-      </text>
-      <text x="100" y="106" text-anchor="middle" font-family="Anton, sans-serif" font-size="26" fill="#D6202B">S.S</text>
-    </svg>
-  </div>
-</section>
+  </header>
 
-<div class="wrap">
-  <div class="section-head" id="work">
-    <h2>Selected<br>Work</h2>
-    <div>
-      <span class="tag" id="countTag">12 projects / practice log</span>
-      <p class="section-note" style="margin-top:12px;">Click any piece to open it full-size. The multi-slide ones (campaigns, paired logos) open as a scrollable set — tap through with the arrows.</p>
-    </div>
-  </div>
-
-  <div class="filters" id="filters"></div>
-
-  <div class="work-grid" id="workGrid"></div>
-</div>
-
-<div class="strip" aria-hidden="true">
-  <div>Try it</div><div>Break it</div><div>Fix it</div><div>Ship it</div><div>Repeat</div>
-</div>
-
-<section class="about" id="about">
-  <div class="wrap about-grid">
-    <div class="id-card">
-      <h3>Shubham Shukla</h3>
-      <div class="role">Graphic Designer, In Training</div>
-      <div class="id-row"><span class="k">Age</span><span class="v">20</span></div>
-      <div class="id-row"><span class="k">Based in</span><span class="v">India</span></div>
-      <div class="id-row"><span class="k">Level</span><span class="v">Beginner, by choice</span></div>
-      <div class="id-row"><span class="k">Tools</span><span class="v">Photoshop, curiosity</span></div>
-      <div class="id-row"><span class="k">Best trait</span><span class="v">Won't stop trying new things</span></div>
-      <div class="id-row"><span class="k">Email</span><span class="v">shubhamshukla8926@gmail.com</span></div>
-      <div class="id-row"><span class="k">Instagram</span><span class="v">@iikidnapkiddss</span></div>
-    </div>
-    <div class="about-copy">
-      <span class="eyebrow">About me</span>
-      <h2>New to the craft.<br>Not new to the obsession.</h2>
-      <p>I'm Shubham — 20 years old and a beginner graphic designer who's fully in the "try everything" phase. Movie poster one week, full campaign the next, a weird self-portrait collage after that. I don't stick to one lane because I haven't found the walls of it yet.</p>
-      <p>Every piece here is a small experiment: a new technique, a new mood, a new mistake I learned something from. That's the whole method right now — make it, question it, make the next one better.</p>
-      <div class="chips">
-        <span class="chip">Poster Design</span>
-        <span class="chip">Photo Collage</span>
-        <span class="chip">Branding &amp; Logos</span>
-        <span class="chip">Social Campaigns</span>
-        <span class="chip">Always Learning</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact wrap" id="contact">
-  <span class="eyebrow">Let's make something</span>
-  <h2>Got a weird<br>idea? Send it.</h2>
-  <p class="section-note" style="margin:0 auto 10px; text-align:center;">Open to small gigs, collabs, and briefs strange enough to push me somewhere new.</p>
-  <div class="contact-links">
-    <a class="btn primary" href="mailto:shubhamshukla8926@gmail.com">Email Me</a>
-    <a class="btn" href="https://instagram.com/iikidnapkiddss" target="_blank" rel="noopener">@iikidnapkiddss</a>
-    <a class="btn" href="#work">See The Work</a>
-  </div>
-</section>
-
-<footer class="wrap">
-  <div>© 2026 Shubham Shukla — Graphic Design</div>
-  <div>Made with intent, some chaos, and a lot of undo (Ctrl+Z)</div>
-</footer>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <div class="lb-inner">
-    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
-    <div class="lb-stage">
-      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-      <img id="lbImg" src="" alt="">
-      <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
-    </div>
-    <div class="lb-info">
-      <div class="row1">
-        <div>
-          <h4 id="lbTitle"></h4>
-          <div class="meta" id="lbMeta"></div>
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="eyebrow">Narrative design · Game writing</div>
+        <h1 id="intro-title">Stories that<br><span>respond to you.</span></h1>
+        <p class="lede">I’m Shubham, a narrative designer and game scriptwriter interested in branching dialogue, thoughtful quests, and worlds that tell stories through their details.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">Explore writing samples</a>
+          <a class="button" href="mailto:shubhamshukla8926@gmail.com">Get in touch</a>
         </div>
-        <div class="counter" id="lbCounter"></div>
-      </div>
-      <p id="lbCaption"></p>
-      <div class="lb-dots" id="lbDots"></div>
+        <div class="hero-meta" aria-label="Location and focus">
+          <span>Mumbai, India</span>
+          <span>Character-led stories</span>
+          <span>Player choice</span>
+        </div>
+      </section>
     </div>
-  </div>
-</div>
 
-<script>
-// ---------- PROJECT DATA ----------
-const projects = [
-  {
-    id:"crimson", title:"The Crimson Covenant", cat:"poster", tags:"Poster · Horror / Film", fit:"cover",
-    slides:[{src:"assets/work-01-crimson-covenant.png", caption:"A horror-movie poster study — grunge portrait with a bloodied handprint as the whole visual hook."}]
-  },
-  {
-    id:"static-stereo", title:"Static & Stereo", cat:"collage", tags:"Collage · Portrait", fit:"cover",
-    slides:[{src:"assets/work-02-self-collage.jpg", caption:"A black-and-white self-portrait collage built around a vinyl record, an old camera, and torn punk-zine textures."}]
-  },
-  {
-    id:"strawberry", title:"Strawberry Splash", cat:"poster", tags:"Poster · Product", fit:"cover",
-    slides:[{src:"assets/work-03-strawberry.jpg", caption:"A product poster study — milk-splash photography paired with bold outlined type."}]
-  },
-  {
-    id:"the-cross", title:"The Cross", cat:"branding", tags:"Logo Mark · Branding", fit:"contain",
-    slides:[{src:"assets/work-04.png", caption:"A diamond mark logo built from four triangles meeting at a point."}]
-  },
-  {
-    id:"drip", title:"Drip", cat:"branding", tags:"Logo Mark · Branding", fit:"contain",
-    slides:[{src:"assets/work-05.png", caption:"A wordmark logo with a droplet-shaped icon carved out of negative space."}]
-  },
-  {
-    id:"boon", title:"Boon Art Gallery", cat:"branding", tags:"Logo Mark · Branding", fit:"contain",
-    slides:[{src:"assets/work-06.png", caption:"A gallery logo mixing geometric letterforms with circular motifs."}]
-  },
-  {
-    id:"sl-monogram", title:"SL Monogram", cat:"branding", tags:"Logo Mark · Monogram · 2 pieces", fit:"contain",
-    slides:[
-      {src:"assets/sl-monogram-wreath.png", caption:"Version 1 — an intertwined S/L monogram wrapped in a botanical wreath, built for a wedding-style crest."},
-      {src:"assets/sl-monogram-rose.png", caption:"Version 2 — the same monogram simplified into a circular badge with a rose accent between the letters."}
-    ]
-  },
-  {
-    id:"matthew", title:"Matthew Smith Card", cat:"bizcard", tags:"Business Card · Layout", fit:"contain",
-    slides:[{src:"assets/work-07.png", caption:"A minimal content-creator business card — big condensed type, QR code, topographic linework."}]
-  },
-  {
-    id:"gwen", title:"Gwen Brown Card", cat:"bizcard", tags:"Business Card · Layout", fit:"contain",
-    slides:[{src:"assets/work-08.png", caption:"A luxury real-estate business card — serif monogram lockup on a deep green textured field."}]
-  },
-  {
-    id:"hell", title:"Hell Gaming Café Card", cat:"bizcard", tags:"Business Card · Layout", fit:"contain",
-    slides:[{src:"assets/work-09.png", caption:"A high-contrast gaming café card — checkerboard glitch mark on acid yellow."}]
-  },
-  {
-    id:"girls-sleepover", title:"Girls Sleepover", cat:"poster", tags:"Poster · Event", fit:"cover",
-    slides:[{src:"assets/girls-sleepover.jpg", caption:"An event poster experiment — vintage line-art hands, wine and lipstick, over a lipstick-kiss textured background."}]
-  },
-  {
-    id:"sociocool", title:"Sociocool — Full Campaign", cat:"campaign", tags:"Social Campaign · 19 pieces", fit:"cover", feature:true,
-    slides:[
-      {src:"assets/soc-01-brewing-lines1.jpg", caption:"Teaser 01 — \"something big is unfolding in...\" a mysterious line-art panorama begins."},
-      {src:"assets/soc-02-brewing-lines2.jpg", caption:"Teaser 02 — the hand-drawn lines continue across the next panel."},
-      {src:"assets/soc-03-brewing-lines3.jpg", caption:"Teaser 03 — the lines start converging, building anticipation."},
-      {src:"assets/soc-04-brewing-lines4.jpg", caption:"Teaser 04 — all lines meet at a single point, setting up the reveal."},
-      {src:"assets/soc-05-countdown-ends-soon.jpg", caption:"The payoff panel — \"the countdown ends soon\" with a vintage camera and a fabric star."},
-      {src:"assets/soc-06-pixel-countdown.jpg", caption:"A retro pixel-art countdown screen — \"are you ready?\" styled like an old video game prompt."},
-      {src:"assets/soc-07-somethings-brewing.jpg", caption:"\"Something's brewing... (and no, we're not talking coffee.)\" — a Polaroid camera and plush star tease the launch."},
-      {src:"assets/soc-08-new-people-new-plans.jpg", caption:"\"New people. New plans. New memories. You coming or what?\" — the direct invite."},
-      {src:"assets/soc-09-coming-soon-collage.jpg", caption:"A \"Coming Soon\" moodboard — disco ball, iced coffee, film camera, and a pink wire-frame collage."},
-      {src:"assets/soc-10-coming-soon-vinyl.jpg", caption:"\"Coming Soon by Sociocool\" — vintage script type over a glitter vinyl record."},
-      {src:"assets/soc-11-coming-soon-stay-tuned.jpg", caption:"Bold hand-lettered \"Coming Soon\" with Stay Tuned / Be Ready call-out tags."},
-      {src:"assets/soc-12-title-reveal.jpeg", caption:"The brand reveal — \"SOCIOCOOL, so we made this\" with scattered action tags: Meet, Play, Create, Roam, Repeat."},
-      {src:"assets/soc-13-what-is-sociocool.jpeg", caption:"The explainer slide — \"okay but... what IS Sociocool?\" irl plans, new faces, good chaos."},
-      {src:"assets/soc-14-catch-the-vibe.jpeg", caption:"Event promo — \"catch the VIBE tonight,\" bring your best energy, no boring conversations allowed."},
-      {src:"assets/soc-15-see-you-irl.jpeg", caption:"City-specific event promo — \"SEE YOU IRL\" for Vadodara, time to get off the group chat."},
-      {src:"assets/soc-16-is-this-your-thing.jpeg", caption:"A relatable checklist post — \"is this your kind of thing?\" targeting the exact audience."},
-      {src:"assets/soc-17-agenda.jpeg", caption:"\"What's on the agenda?\" — a 6-box grid of activity types: make, eat, do, go, meet, remember."},
-      {src:"assets/soc-18-pov-wanna-go-out.jpeg", caption:"A relatable chat-bubble post — \"POV: you wanna go out...\" everyone's busy, group chat went silent."},
-      {src:"assets/soc-19-sticker-gingham.png", caption:"A bonus sticker asset — \"THE SOCIOCOOL\" bubble type over a green gingham background, for stories/highlights."}
-    ]
-  }
-];
+    <hr class="rule">
 
-const filterDefs = [
-  {key:"all", label:"All Work"},
-  {key:"poster", label:"Posters"},
-  {key:"collage", label:"Collage"},
-  {key:"branding", label:"Branding"},
-  {key:"bizcard", label:"Business Cards"},
-  {key:"campaign", label:"Campaigns"}
-];
+    <section class="wrap" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">What I work on</div>
+          <h2 id="skills-title">Writing &amp; design</h2>
+        </div>
+        <p>Clear, playable writing built around character voice, useful choices, and a strong sense of place.</p>
+      </div>
+      <div class="skills">
+        <article class="skill">
+          <h3>Narrative formats</h3>
+          <p>Branching dialogue, main and side quests, character barks, item descriptions, and lore entries.</p>
+        </article>
+        <article class="skill">
+          <h3>Design approach</h3>
+          <p>Readable objectives, dialogue paced for UI, meaningful player choices, and consistent character voice.</p>
+        </article>
+        <article class="skill">
+          <h3>Tools &amp; tech</h3>
+          <p>Unreal Engine Blueprints (basic quest and dialogue triggers), GitHub, HTML/CSS/JavaScript, and Python.</p>
+        </article>
+      </div>
+    </section>
 
-const rotations = [-1.4,1,-0.6,1.6,-1,0.8,-1.2,1.3,-0.4,1.1,-0.9,0.6];
+    <hr class="rule">
 
-// ---------- RENDER FILTERS ----------
-const filtersEl = document.getElementById('filters');
-filterDefs.forEach((f,i)=>{
-  const b = document.createElement('button');
-  b.className = 'filter-btn' + (f.key==='all' ? ' active' : '');
-  b.textContent = f.label;
-  b.dataset.filter = f.key;
-  b.addEventListener('click', ()=>{
-    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    applyFilter(f.key);
-  });
-  filtersEl.appendChild(b);
-});
+    <section class="wrap" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">A few pieces</div>
+          <h2 id="work-title">Selected writing</h2>
+        </div>
+        <p>Short samples across interactive dialogue, quest structure, and character voice.</p>
+      </div>
 
-function applyFilter(key){
-  document.querySelectorAll('.card').forEach(card=>{
-    const cat = card.dataset.cat;
-    card.classList.toggle('hidden', !(key==='all' || cat===key));
-  });
-}
+      <div class="work-list">
+        <article class="work-card">
+          <div class="work-top">
+            <h3>The Checkpoint</h3>
+            <span class="genre">Branching dialogue · Sci-fi / mystery</span>
+          </div>
+          <p>A gatekeeper guards a quarantined transit sector. The player can try to persuade, bribe, or bluff their way through—with different consequences for each approach.</p>
+          <div class="dialogue" aria-live="polite">
+            <p class="speaker" id="speaker">Gatekeeper Mara</p>
+            <p class="line" id="dialogue-line">“Sector 4 is sealed under Directive 9. Turn back before I log your ID.”</p>
+          </div>
+          <p class="sample-label">Choose an approach</p>
+          <div class="choice-list" role="group" aria-label="Choose a dialogue response">
+            <button class="choice" type="button" data-choice="persuade" aria-pressed="false">Persuade · Requires intel</button>
+            <button class="choice" type="button" data-choice="bribe" aria-pressed="false">Offer 50 credits</button>
+            <button class="choice" type="button" data-choice="bluff" aria-pressed="false">Bluff · Aggressive</button>
+          </div>
+          <p class="response" id="response" aria-live="polite">Select a response to see how Mara reacts.</p>
+        </article>
 
-// ---------- RENDER GRID ----------
-const grid = document.getElementById('workGrid');
-projects.forEach((p, i)=>{
-  const card = document.createElement('article');
-  card.className = 'card' + (p.feature ? ' feature' : '');
-  card.style.setProperty('--r', rotations[i % rotations.length] + 'deg');
-  card.dataset.cat = p.cat;
-  card.dataset.id = p.id;
+        <article class="work-card">
+          <div class="work-top">
+            <h3>Static on the Line</h3>
+            <span class="genre">Side quest · 2D pixel-art adventure</span>
+          </div>
+          <p>A radio tower at the edge of town broadcasts the same distress code every night at 02:00. A damaged tuner and a choice about who to trust lead the investigation.</p>
+          <div class="quest-details">
+            <div class="detail-block">
+              <h4>Quest beats</h4>
+              <ul>
+                <li>Find the damaged frequency tuner.</li>
+                <li>Repair it with the mechanic—or use the Tinker trait.</li>
+                <li>Alert the council, or investigate alone.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>Environmental clue</h4>
+              <p>Stacked coffee mugs. A calendar left untouched for three months. Scratch marks on the inside of a locker door.</p>
+            </div>
+          </div>
+        </article>
 
-  const multi = p.slides.length > 1;
-  const fitClass = p.fit === 'contain' ? ' contain' : '';
+        <article class="work-card">
+          <div class="work-top">
+            <h3>Eira</h3>
+            <span class="genre">Character voice · Contemporary / urban fantasy</span>
+          </div>
+          <p>A reluctant ally: observant, sharp-tongued, and protective of her boundaries. Her lines stay brief; the humor arrives before the vulnerability.</p>
+          <div class="barks" aria-label="Sample character barks">
+            <div class="bark"><span>Idle</span>“If we’re standing around, at least tell me there’s a plan.”</div>
+            <div class="bark"><span>Low health</span>“Not my best day. Give me five seconds.”</div>
+            <div class="bark"><span>Finding loot</span>“Finally, something useful in this mess.”</div>
+            <div class="bark"><span>Stealth failed</span>“Subtle. Really subtle.”</div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-  card.innerHTML = `
-    <span class="pin"></span>
-    ${multi ? `<span class="stackbadge">${p.slides.length} slides</span>` : ''}
-    <div class="frame${fitClass}"><img src="${p.slides[0].src}" alt="${p.title}" loading="lazy"></div>
-    <div class="cap">
+    <hr class="rule">
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
       <div>
-        <div class="t">${p.title}</div>
-        <div class="tags">${p.tags}</div>
+        <div class="section-kicker">A little about me</div>
+        <h2 id="about-title">Writer first.<br>Player always.</h2>
+        <p>I’m a final-year B.Sc. Computer Science student and fiction writer. Technical familiarity with game engines and scripting logic helps me think about how a story works in play—not just on the page.</p>
       </div>
-      <div class="n">${String(i+1).padStart(2,'0')}</div>
+      <div class="about-notes">
+        <div class="note"><strong>Novel manuscript · In progress</strong><span>A contemporary enemies-to-lovers story exploring sharp banter, dual-POV pacing, and long-term character arcs.</span></div>
+        <div class="note"><strong>Interactive web prototypes</strong><span>Browser-based experiments and UI layouts, bringing text and dialogue into small playable builds.</span></div>
+        <div class="note"><strong>On GitHub</strong><span>Code and projects are collected on <a href="https://github.com/Shubh0o7" target="_blank" rel="noreferrer">my GitHub profile</a>.</span></div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-kicker">Contact</div>
+      <h2 id="contact-title">Let’s make a story playable.</h2>
+      <p>For writing, narrative design, or collaboration inquiries:</p>
+      <div class="contact-links">
+        <a class="button primary" href="mailto:shubhamshukla8926@gmail.com">shubhamshukla8926@gmail.com</a>
+        <a class="button" href="https://github.com/Shubh0o7" target="_blank" rel="noreferrer">GitHub profile</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Shubham Shukla</span>
+      <span>Mumbai, India</span>
     </div>
-  `;
-  card.addEventListener('click', ()=> openLightbox(p.id, 0));
-  grid.appendChild(card);
-});
+  </footer>
 
-document.getElementById('countTag').textContent =
-  projects.length + " projects · " + projects.reduce((s,p)=>s+p.slides.length,0) + " pieces total";
-
-// ---------- LIGHTBOX ----------
-const lb = document.getElementById('lightbox');
-const lbImg = document.getElementById('lbImg');
-const lbTitle = document.getElementById('lbTitle');
-const lbMeta = document.getElementById('lbMeta');
-const lbCaption = document.getElementById('lbCaption');
-const lbCounter = document.getElementById('lbCounter');
-const lbDots = document.getElementById('lbDots');
-
-let currentProject = null;
-let currentSlide = 0;
-
-function openLightbox(id, slideIndex){
-  currentProject = projects.find(p=>p.id===id);
-  currentSlide = slideIndex || 0;
-  renderSlide();
-  lb.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox(){
-  lb.classList.remove('open');
-  document.body.style.overflow = '';
-}
-function renderSlide(){
-  const p = currentProject;
-  const s = p.slides[currentSlide];
-  lbImg.src = s.src;
-  lbImg.alt = p.title;
-  lbTitle.textContent = p.title;
-  lbMeta.textContent = p.tags;
-  lbCaption.textContent = s.caption;
-  lbCounter.textContent = p.slides.length > 1 ? (currentSlide+1) + " / " + p.slides.length : "";
-  document.getElementById('lbPrev').style.display = p.slides.length > 1 ? 'flex' : 'none';
-  document.getElementById('lbNext').style.display = p.slides.length > 1 ? 'flex' : 'none';
-
-  lbDots.innerHTML = '';
-  if(p.slides.length > 1){
-    p.slides.forEach((_, i)=>{
-      const d = document.createElement('button');
-      d.className = 'lb-dot' + (i===currentSlide ? ' active' : '');
-      d.setAttribute('aria-label', 'Go to slide ' + (i+1));
-      d.addEventListener('click', ()=>{ currentSlide = i; renderSlide(); });
-      lbDots.appendChild(d);
+  <script>
+    const outcomes = {
+      persuade: {
+        speaker: "Mara · checks the relay",
+        line: "“The relay’s dead. If you’re lying, you’re walking into a trap anyway.”",
+        result: "Mara unlocks the gate. Trust +1."
+      },
+      bribe: {
+        speaker: "Mara · unimpressed",
+        line: "“Keep your credits. I’m not dying for pocket change.”",
+        result: "The offer fails. The choice is no longer available on the next pass."
+      },
+      bluff: {
+        speaker: "Mara · hand near the alarm",
+        line: "“Try it. Security drones are already locking onto your signal.”",
+        result: "The threat escalates: combat or a stealth alert."
+      }
+    };
+    const buttons = document.querySelectorAll("[data-choice]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const outcome = outcomes[button.dataset.choice];
+        document.getElementById("speaker").textContent = outcome.speaker;
+        document.getElementById("dialogue-line").textContent = outcome.line;
+        document.getElementById("response").textContent = outcome.result;
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        if (button.dataset.choice === "bribe") button.disabled = true;
+      });
     });
-  }
-}
-function nextSlide(){ if(!currentProject) return; currentSlide = (currentSlide+1) % currentProject.slides.length; renderSlide(); }
-function prevSlide(){ if(!currentProject) return; currentSlide = (currentSlide-1+currentProject.slides.length) % currentProject.slides.length; renderSlide(); }
-
-document.getElementById('lbClose').addEventListener('click', closeLightbox);
-document.getElementById('lbNext').addEventListener('click', nextSlide);
-document.getElementById('lbPrev').addEventListener('click', prevSlide);
-lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLightbox(); });
-
-document.addEventListener('keydown', (e)=>{
-  if(!lb.classList.contains('open')) return;
-  if(e.key === 'Escape') closeLightbox();
-  if(e.key === 'ArrowRight') nextSlide();
-  if(e.key === 'ArrowLeft') prevSlide();
-});
-
-// touch swipe support
-let touchStartX = null;
-const stage = document.querySelector('.lb-stage');
-stage.addEventListener('touchstart', (e)=>{ touchStartX = e.touches[0].clientX; }, {passive:true});
-stage.addEventListener('touchend', (e)=>{
-  if(touchStartX === null) return;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  if(Math.abs(dx) > 40){ dx > 0 ? prevSlide() : nextSlide(); }
-  touchStartX = null;
-}, {passive:true});
-</script>
-
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
