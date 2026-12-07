@@ -67,6 +67,10 @@
     .work-top h3 { margin: 0; font: 400 1.65rem/1.2 var(--serif); }
     .genre { color: var(--green); font-size: .78rem; font-weight: 600; }
     .work-card > p { max-width: 740px; margin: 0 0 18px; color: var(--muted); line-height: 1.7; }
+    .concept-note { margin: -13px 0 24px; color: var(--muted); font-size: .87rem; line-height: 1.6; }
+    .choice-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .choice-outcomes .detail-block { padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #f4f6f1; }
+    .choice-outcomes .detail-block p { font-size: .84rem; }
     .sample-label { margin: 22px 0 10px; color: var(--muted); font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .dialogue { padding: 18px; border-radius: 6px; background: #f4f6f1; }
     .speaker { margin: 0 0 6px; color: var(--green); font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
@@ -109,6 +113,7 @@
       .skills { grid-template-columns: 1fr; }
       .skill + .skill { border-left: 0; border-top: 1px solid var(--line); }
       .choice-list { grid-template-columns: 1fr; }
+      .choice-outcomes { grid-template-columns: 1fr; }
       .quest-details, .about { grid-template-columns: 1fr; gap: 20px; }
     }
     @media (max-width: 420px) {
@@ -130,6 +135,7 @@
       <a class="wordmark" href="#top">Shubham Shukla</a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#work">Writing</a>
+        <a href="#more-samples">More</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -261,6 +267,91 @@
         <div class="note"><strong>Novel manuscript · In progress</strong><span>A contemporary enemies-to-lovers story exploring sharp banter, dual-POV pacing, and long-term character arcs.</span></div>
         <div class="note"><strong>Interactive web prototypes</strong><span>Browser-based experiments and UI layouts, bringing text and dialogue into small playable builds.</span></div>
         <div class="note"><strong>On GitHub</strong><span>Code and projects are collected on <a href="https://github.com/Shubh0o7" target="_blank" rel="noreferrer">my GitHub profile</a>.</span></div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="wrap" id="more-samples" aria-labelledby="more-samples-title">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">Original portfolio concepts</div>
+          <h2 id="more-samples-title">More narrative samples</h2>
+        </div>
+        <p>Three short design exercises across branching dialogue, quest structure, and environmental storytelling.</p>
+      </div>
+      <p class="concept-note">These are original sample concepts created for this portfolio, not claims of released or client work.</p>
+
+      <div class="work-list">
+        <article class="work-card">
+          <div class="work-top">
+            <h3>The Last Stop</h3>
+            <span class="genre">Branching dialogue · Urban fantasy</span>
+          </div>
+          <p>After the final train, station attendant Nila guards a platform missing from every current map. The player needs her help before the midnight service disappears.</p>
+          <div class="dialogue">
+            <p class="speaker">Nila · Station attendant</p>
+            <p class="line">“Platform 0 isn’t on the map anymore. Best leave it that way.”</p>
+          </div>
+          <div class="choice-outcomes">
+            <div class="detail-block">
+              <h4>Show the archived timetable</h4>
+              <p>Nila recognizes her brother’s handwriting and lets you through. <strong>Outcome:</strong> the hidden platform opens.</p>
+            </div>
+            <div class="detail-block">
+              <h4>Ask who she’s waiting for</h4>
+              <p>She offers a brass token instead of an explanation. <strong>Outcome:</strong> a later scene becomes available.</p>
+            </div>
+            <div class="detail-block">
+              <h4>Call station control</h4>
+              <p>Nila pulls the emergency shutter. <strong>Outcome:</strong> the platform closes for this visit.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top">
+            <h3>The Orchard Below</h3>
+            <span class="genre">Side quest · Narrative adventure</span>
+          </div>
+          <p>Following a landslide, the player finds a sealed growing chamber beneath the village greenhouse. Its seed stores could help the town survive the winter—but the old records warn of a spreading blight.</p>
+          <div class="quest-details">
+            <div class="detail-block">
+              <h4>Quest beats</h4>
+              <ul>
+                <li>Recover the cultivation ledger from the flooded workroom.</li>
+                <li>Restart the water system using parts from the greenhouse.</li>
+                <li>Compare the seed labels with the ledger before choosing what to save.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>Player choice</h4>
+              <p>Release the safe seed stock to the village, or risk preserving the rare strain that may explain the blight. The reward changes who trusts the player—and what can grow later.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top">
+            <h3>Room 14</h3>
+            <span class="genre">Environmental storytelling · Exploration</span>
+          </div>
+          <p>A locked room in an abandoned rail-side inn contains no diary or recorded confession. Players piece together its past from the objects left behind.</p>
+          <div class="quest-details">
+            <div class="detail-block">
+              <h4>Clues in the room</h4>
+              <ul>
+                <li>A second blanket folded under the bed, too small for the room’s registered guest.</li>
+                <li>Meal tokens hidden behind a loose radiator panel.</li>
+                <li>Names carefully scraped from the inn’s arrival slate.</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>What the player can infer</h4>
+              <p>The room may have been a quiet refuge for people passing through unnoticed. The evidence suggests a story without spelling out who stayed—or why they had to hide.</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
